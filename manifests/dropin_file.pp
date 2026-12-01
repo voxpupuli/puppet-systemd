@@ -1,23 +1,75 @@
-# Creates a drop-in file for a systemd unit
+# @summary Creates a drop-in file for a systemd unit
 #
 # @api public
 #
 # @see systemd.unit(5)
 #
-# @param unit The target unit file to create
-# @param filename The filename of the drop in. The full path is determined using the path, unit and this filename.
-# @param ensure the state of this dropin file
-# @param path The main systemd configuration path
-# @param selinux_ignore_defaults If Puppet should ignore the default SELinux labels.
-# @param content The full content of the unit file (Mutually exclusive with `$source`)
-# @param source The `File` resource compatible `source` Mutually exclusive with ``$content``
-# @param target If set, will force the file to be a symlink to the given target (Mutually exclusive with both `$source` and `$content`
-# @param owner The owner to set on the dropin file
-# @param group The group to set on the dropin file
-# @param mode The mode to set on the dropin file
-# @param show_diff Whether to show the diff when updating dropin file
-# @param notify_service Notify a service for the unit, if it exists
-# @param daemon_reload Call systemd::daemon_reload
+# @param unit
+#   The unit to create the drop-in for
+#
+# @param filename
+#   The filename of the drop-in. The full path is determined using the path, unit and this filename.
+#   Defaults to the resource title.
+#
+# @param ensure
+#   The state of the drop-in file to ensure
+#
+# @param path
+#   The main systemd configuration path
+#
+# @param selinux_ignore_defaults
+#   If Puppet should ignore the default SELinux labels
+#
+# @param content
+#   The full content of the drop-in file
+#
+#   * Mutually exclusive with `$source`
+#
+# @param source
+#   The `File` resource compatible `source`
+#
+#   * Mutually exclusive with `$content`
+#
+# @param target
+#   If set, will force the file to be a symlink to the given target
+#
+#   * Mutually exclusive with both `$source` and `$content`
+#
+# @param owner
+#   The owner to set on the drop-in file
+#
+# @param group
+#   The group to set on the drop-in file
+#
+# @param mode
+#   The mode to set on the drop-in file
+#
+# @param show_diff
+#   Whether to show the diff when updating drop-in file
+#
+# @param notify_service
+#   Notify a service for the unit, if it exists
+#
+# @param daemon_reload
+#   Call `systemd::daemon_reload` (`systemd::daemon_reexec` for `system.conf`/`user.conf`) to ensure that the modified drop-in file is loaded
+#
+# @example manage drop-in file for a service
+#   systemd::dropin_file { 'override.conf':
+#     unit    => 'foo.service',
+#     content => file("${module_name}/foo-override.conf"),
+#   }
+#
+# @example remove the same drop-in file from two paths
+#   systemd::dropin_file { 'override.conf':
+#     ensure => absent,
+#     unit   => 'foo.service',
+#   }
+#   systemd::dropin_file { 'override.conf in /usr':
+#     ensure   => absent,
+#     unit     => 'foo.service',
+#     filename => 'override.conf',
+#     path     => '/usr/lib/systemd/system',
+#   }
 #
 define systemd::dropin_file (
   Systemd::Dropin_unit                        $unit,

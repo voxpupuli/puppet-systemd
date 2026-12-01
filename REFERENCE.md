@@ -1768,6 +1768,32 @@ Creates a drop-in file for a systemd unit
 * **See also**
   * systemd.unit(5)
 
+#### Examples
+
+##### manage drop-in file for a service
+
+```puppet
+systemd::dropin_file { 'override.conf':
+  unit    => 'foo.service',
+  content => file("${module_name}/foo-override.conf"),
+}
+```
+
+##### remove the same drop-in file from two paths
+
+```puppet
+systemd::dropin_file { 'override.conf':
+  ensure => absent,
+  unit   => 'foo.service',
+}
+systemd::dropin_file { 'override.conf in /usr':
+  ensure   => absent,
+  unit     => 'foo.service',
+  filename => 'override.conf',
+  path     => '/usr/lib/systemd/system',
+}
+```
+
 #### Parameters
 
 The following parameters are available in the `systemd::dropin_file` defined type:
@@ -1791,13 +1817,14 @@ The following parameters are available in the `systemd::dropin_file` defined typ
 
 Data type: `Systemd::Dropin_unit`
 
-The target unit file to create
+The unit to create the drop-in for
 
 ##### <a name="-systemd--dropin_file--filename"></a>`filename`
 
 Data type: `Systemd::Dropin`
 
-The filename of the drop in. The full path is determined using the path, unit and this filename.
+The filename of the drop-in. The full path is determined using the path, unit and this filename.
+Defaults to the resource title.
 
 Default value: `$name`
 
@@ -1805,7 +1832,7 @@ Default value: `$name`
 
 Data type: `Enum['present', 'absent', 'file']`
 
-the state of this dropin file
+The state of the drop-in file to ensure
 
 Default value: `'present'`
 
@@ -1821,7 +1848,7 @@ Default value: `'/etc/systemd/system'`
 
 Data type: `Boolean`
 
-If Puppet should ignore the default SELinux labels.
+If Puppet should ignore the default SELinux labels
 
 Default value: `false`
 
@@ -1829,7 +1856,9 @@ Default value: `false`
 
 Data type: `Optional[Variant[String,Sensitive[String]]]`
 
-The full content of the unit file (Mutually exclusive with `$source`)
+The full content of the drop-in file
+
+* Mutually exclusive with `$source`
 
 Default value: `undef`
 
@@ -1837,7 +1866,9 @@ Default value: `undef`
 
 Data type: `Optional[String]`
 
-The `File` resource compatible `source` Mutually exclusive with ``$content``
+The `File` resource compatible `source`
+
+* Mutually exclusive with `$content`
 
 Default value: `undef`
 
@@ -1845,7 +1876,9 @@ Default value: `undef`
 
 Data type: `Optional[Stdlib::Absolutepath]`
 
-If set, will force the file to be a symlink to the given target (Mutually exclusive with both `$source` and `$content`
+If set, will force the file to be a symlink to the given target
+
+* Mutually exclusive with both `$source` and `$content`
 
 Default value: `undef`
 
@@ -1853,7 +1886,7 @@ Default value: `undef`
 
 Data type: `String`
 
-The owner to set on the dropin file
+The owner to set on the drop-in file
 
 Default value: `'root'`
 
@@ -1861,7 +1894,7 @@ Default value: `'root'`
 
 Data type: `String`
 
-The group to set on the dropin file
+The group to set on the drop-in file
 
 Default value: `'root'`
 
@@ -1869,7 +1902,7 @@ Default value: `'root'`
 
 Data type: `String`
 
-The mode to set on the dropin file
+The mode to set on the drop-in file
 
 Default value: `'0444'`
 
@@ -1877,7 +1910,7 @@ Default value: `'0444'`
 
 Data type: `Boolean`
 
-Whether to show the diff when updating dropin file
+Whether to show the diff when updating drop-in file
 
 Default value: `true`
 
@@ -1893,7 +1926,7 @@ Default value: `true`
 
 Data type: `Boolean`
 
-Call systemd::daemon_reload
+Call `systemd::daemon_reload` (`systemd::daemon_reexec` for `system.conf`/`user.conf`) to ensure that the modified drop-in file is loaded
 
 Default value: `true`
 
@@ -5143,7 +5176,7 @@ Default value: `undef`
 
 Data type: `Boolean`
 
-maps to the same param on the file resource for the unit. false in the module because it's false in the file resource type
+If Puppet should ignore the default SELinux labels
 
 Default value: `false`
 
@@ -5159,7 +5192,7 @@ Default value: `{}`
 
 Data type: `Boolean`
 
-call `systemd::daemon-reload` to ensure that the modified unit file is loaded
+Call `systemd::daemon_reload` to ensure that the modified unit file is loaded
 
 Default value: `true`
 

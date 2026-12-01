@@ -50,13 +50,13 @@
 #   Specify a restart command manually. If left unspecified, a standard Puppet service restart happens.
 #
 # @param selinux_ignore_defaults
-#   maps to the same param on the file resource for the unit. false in the module because it's false in the file resource type
+#   If Puppet should ignore the default SELinux labels
 #
 # @param service_parameters
 #   hash that will be passed with the splat operator to the service resource
 #
 # @param daemon_reload
-#   call `systemd::daemon-reload` to ensure that the modified unit file is loaded
+#   Call `systemd::daemon_reload` to ensure that the modified unit file is loaded
 #
 # @param service_restart
 #   restart (notify) the service when unit file changed
