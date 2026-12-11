@@ -141,7 +141,9 @@ systemd::manage_units:
 
 Any valid `systemd::manage_unit` manifest can be written this way, as can
 `systemd::manage_dropins`, `systemd::dropin_files`, `systemd::timers`,
-`systemd::unit_files`, `systemd::tmpfiles`, and `systemd::networks`.
+`systemd::unit_files`, `systemd::tmpfiles`, `systemd::networks`,
+`systemd::user_services`, `systemd::sysusers`, `systemd::modules_loads`, and
+`systemd::timer_wrappers`.
 
 ---
 
@@ -174,6 +176,10 @@ and wires up the reload machinery. The most commonly used parameters:
 | `unit_files` | `{}` | Hash of `systemd::unit_file` entries. |
 | `tmpfiles` | `{}` | Hash of `systemd::tmpfile` entries. |
 | `networks` | `{}` | Hash of `systemd::network` entries. |
+| `user_services` | `{}` | Hash of `systemd::user_service` entries. |
+| `sysusers` | `{}` | Hash of `systemd::sysuser` entries. |
+| `modules_loads` | `{}` | Hash of `systemd::modules_load` entries. |
+| `timer_wrappers` | `{}` | Hash of `systemd::timer_wrapper` entries. |
 | `purge_units` | `false` | `true`, or an array of paths, to purge old units. |
 
 Per-daemon configuration is supplied through `*_settings` hashes (for example
