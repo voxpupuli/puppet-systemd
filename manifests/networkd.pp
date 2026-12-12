@@ -90,7 +90,7 @@ class systemd::networkd (
     }
   }
 
-  if $systemd::manage_foreign_routing_policy_rules {
+  unless $systemd::manage_foreign_routing_policy_rules == undef {
     ini_setting { 'manage_foreign_routing_policy_rules':
       section => 'Network',
       setting => 'ManageForeignRoutingPolicyRules',
@@ -99,7 +99,7 @@ class systemd::networkd (
     }
   }
 
-  if $systemd::manage_foreign_routes {
+  unless $systemd::manage_foreign_routes == undef {
     ini_setting { 'manage_foreign_routes':
       section => 'Network',
       setting => 'ManageForeignRoutes',
@@ -108,7 +108,7 @@ class systemd::networkd (
     }
   }
 
-  if $systemd::manage_foreign_next_hops {
+  unless $systemd::manage_foreign_next_hops == undef {
     ini_setting { 'manage_foreign_next_hops':
       section => 'Network',
       setting => 'ManageForeignNextHops',
