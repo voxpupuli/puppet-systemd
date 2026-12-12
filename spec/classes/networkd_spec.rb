@@ -37,6 +37,19 @@ describe 'systemd::networkd' do
 
       it { is_expected.to compile.with_all_deps }
 
+      context 'when the foreign management flags are set to false' do
+        let(:pre_condition) do
+          [
+            "class { 'systemd': manage_networkd => true, manage_foreign_routing_policy_rules => false, manage_foreign_routes => false, manage_foreign_next_hops => false }",
+            'function assert_private () { }',
+          ]
+        end
+
+        it { is_expected.to contain_ini_setting('manage_foreign_routing_policy_rules').with_value(false) }
+        it { is_expected.to contain_ini_setting('manage_foreign_routes').with_value(false) }
+        it { is_expected.to contain_ini_setting('manage_foreign_next_hops').with_value(false) }
+      end
+
       it {
         is_expected.to contain_file('/etc/systemd/network/50-static.network')
           .with_content(interface_file)
