@@ -1200,6 +1200,14 @@ describe 'systemd' do
           }
         end
 
+        context 'with default udev parameters' do
+          it {
+            is_expected.to compile.with_all_deps
+            is_expected.to contain_exec('systemd-udev_reload').with_refreshonly(true)
+            is_expected.not_to contain_service('systemd-udevd')
+          }
+        end
+
         context 'when working with udevd and no custom rules' do
           let(:params) do
             {
