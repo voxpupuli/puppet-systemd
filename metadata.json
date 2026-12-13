@@ -9,6 +9,10 @@
   "issues_url": "https://github.com/voxpupuli/puppet-systemd/issues",
   "dependencies": [
     {
+      "name": "puppet/augeasproviders_shellvar",
+      "version_requirement": ">= 6.0.0 < 8.0.0"
+    },
+    {
       "name": "puppetlabs/inifile",
       "version_requirement": ">= 6.1.0 < 7.0.0"
     },
