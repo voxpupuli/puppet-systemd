@@ -60,7 +60,7 @@ describe 'systemd with manage_resolved true' do
     end
   end
 
-  context 'configure systemd stopped' do
+  context 'configure systemd-resolved stopped' do
     it 'works idempotently with no errors' do
       pp = <<-PUPPET
       class { 'systemd':
