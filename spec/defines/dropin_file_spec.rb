@@ -197,31 +197,27 @@ describe 'systemd::dropin_file' do
           it { is_expected.to contain_file("/etc/systemd/system/#{params[:unit]}.d/#{title}") }
         end
       end
-    end
-  end
-end
 
-describe 'systemd::dropin_file' do
-  on_supported_os.each do |os, facts|
-    context "on #{os} with a drop-in for a user unit" do
-      let(:facts) { facts }
-      let(:title) { 'user.conf' }
-      let(:params) do
-        {
-          unit: 'mydaemon.service',
-          path: '/home/someuser/.config/systemd/user',
-          owner: 'someuser',
-          group: 'somegroup',
-          content: 'random stuff',
-        }
-      end
+      context "on #{os} with a drop-in for a user unit" do
+        let(:facts) { facts }
+        let(:title) { 'user.conf' }
+        let(:params) do
+          {
+            unit: 'mydaemon.service',
+            path: '/home/someuser/.config/systemd/user',
+            owner: 'someuser',
+            group: 'somegroup',
+            content: 'random stuff',
+          }
+        end
 
-      it 'gives the drop-in directory the owner and group of the file' do
-        expect(subject).to create_file('/home/someuser/.config/systemd/user/mydaemon.service.d').with(
-          ensure: 'directory',
-          owner: 'someuser',
-          group: 'somegroup',
-        )
+        it 'gives the drop-in directory the owner and group of the file' do
+          expect(subject).to create_file('/home/someuser/.config/systemd/user/mydaemon.service.d').with(
+            ensure: 'directory',
+            owner: 'someuser',
+            group: 'somegroup',
+          )
+        end
       end
     end
   end
