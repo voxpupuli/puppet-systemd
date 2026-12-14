@@ -63,7 +63,7 @@ describe 'systemd with manage_resolved true' do
   context 'configure systemd stopped' do
     it 'works idempotently with no errors' do
       pp = <<-PUPPET
-      class{'systemd':
+      class { 'systemd':
         manage_resolved    => true,
         resolved_ensure    => 'stopped',
         manage_resolv_conf => #{default[:hypervisor] != 'container_podman'},
