@@ -39,7 +39,7 @@ describe 'systemd with manage_networkd true' do
     end
   end
 
-  context 'configure systemd stopped' do
+  context 'configure systemd-networkd stopped' do
     let(:manifest) do
       <<~PUPPET
         # Stop networkd triggering sockets first so can
