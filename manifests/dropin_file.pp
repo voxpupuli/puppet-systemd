@@ -104,8 +104,8 @@ define systemd::dropin_file (
     ensure_resource('file', dirname($full_filename),
       {
         ensure                  => directory,
-        owner                   => 'root',
-        group                   => 'root',
+        owner                   => $owner,
+        group                   => $group,
         mode                    => '0755',
         recurse                 => $systemd::purge_dropin_dirs,
         purge                   => $systemd::purge_dropin_dirs,
