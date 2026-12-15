@@ -105,6 +105,29 @@ describe 'systemd::udev::rule' do
           it { is_expected.to contain_file("/etc/udev/rules.d/#{title}").with_ensure('absent').with_notify(['Exec[systemd-udev_reload]']) }
         end
 
+        describe 'with automatic reload without managing udevd' do
+          let(:pre_condition) do
+            <<-PUPPET
+            class { 'systemd': manage_udevd => false, manage_journald => false, udev_reload => true }
+            PUPPET
+          end
+          let(:params) do
+            {
+              ensure: 'file',
+              rules: ['ACTION=="add", KERNEL=="sda", RUN+="/bin/raw /dev/raw/raw1 %N"'],
+            }
+          end
+
+          it { is_expected.to compile.with_all_deps }
+
+          it { is_expected.to contain_exec('systemd-udev_reload') }
+
+          it do
+            is_expected.to contain_file("/etc/udev/rules.d/#{title}")
+              .that_notifies('Exec[systemd-udev_reload]')
+          end
+        end
+
         describe 'ensured absent with custom notify' do
           let(:params) { { ensure: 'absent', notify_services: 'Service[systemd-udevd]' } }
 

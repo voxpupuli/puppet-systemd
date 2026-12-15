@@ -540,6 +540,12 @@ class systemd (
     contain systemd::udevd
   }
 
+  exec { 'systemd-udev_reload':
+    command     => 'udevadm control --reload-rules && udevadm trigger',
+    refreshonly => true,
+    path        => $facts['path'],
+  }
+
   # $manage_accounting is retained for backward compatibility
   if $manage_accounting or $manage_system_conf or $manage_user_conf {
     contain systemd::service_manager
