@@ -1,6 +1,6 @@
 # Systemd
 
-[![Build Status](https://github.com/voxpupuli/puppet-systemd/actions/workflows/CI/badge.svg)](https://github.com/voxpupuli/puppet-systemd/actions?query=workflow%3ACI)
+[![Build Status](https://github.com/voxpupuli/puppet-systemd/actions/workflows/ci.yml/badge.svg)](https://github.com/voxpupuli/puppet-systemd/actions/workflows/ci.yml)
 [![Release](https://github.com/voxpupuli/puppet-systemd/actions/workflows/release.yml/badge.svg)](https://github.com/voxpupuli/puppet-systemd/actions/workflows/release.yml)
 [![Puppet Forge](https://img.shields.io/puppetforge/v/voxpupuli/systemd.svg)](https://forge.puppet.com/puppet/systemd)
 [![Puppet Forge - downloads](https://img.shields.io/puppetforge/dt/voxpupuli/systemd.svg)](https://forge.puppet.com/puppet/systemd)
