@@ -249,6 +249,10 @@ The following parameters are available in the `systemd` class:
 * [`timers`](#-systemd--timers)
 * [`tmpfiles`](#-systemd--tmpfiles)
 * [`unit_files`](#-systemd--unit_files)
+* [`user_services`](#-systemd--user_services)
+* [`sysusers`](#-systemd--sysusers)
+* [`modules_loads`](#-systemd--modules_loads)
+* [`timer_wrappers`](#-systemd--timer_wrappers)
 * [`manage_resolved`](#-systemd--manage_resolved)
 * [`resolved_ensure`](#-systemd--resolved_ensure)
 * [`resolved_package`](#-systemd--resolved_package)
@@ -394,6 +398,38 @@ Default value: `{}`
 Data type: `Stdlib::CreateResources`
 
 Hash of `systemd::unit_file` resources
+
+Default value: `{}`
+
+##### <a name="-systemd--user_services"></a>`user_services`
+
+Data type: `Stdlib::CreateResources`
+
+Hash of `systemd::user_service` resources
+
+Default value: `{}`
+
+##### <a name="-systemd--sysusers"></a>`sysusers`
+
+Data type: `Stdlib::CreateResources`
+
+Hash of `systemd::sysuser` resources
+
+Default value: `{}`
+
+##### <a name="-systemd--modules_loads"></a>`modules_loads`
+
+Data type: `Stdlib::CreateResources`
+
+Hash of `systemd::modules_load` resources
+
+Default value: `{}`
+
+##### <a name="-systemd--timer_wrappers"></a>`timer_wrappers`
+
+Data type: `Stdlib::CreateResources`
+
+Hash of `systemd::timer_wrapper` resources
 
 Default value: `{}`
 

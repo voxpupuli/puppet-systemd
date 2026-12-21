@@ -1518,6 +1518,77 @@ describe 'systemd' do
           }
         end
 
+        context 'when passing user_services' do
+          let(:params) do
+            {
+              user_services: {
+                'podman-restart.service' => {
+                  'ensure' => true,
+                  'enable' => true,
+                  'user' => 'podman',
+                },
+              },
+            }
+          end
+
+          it {
+            is_expected.to contain_systemd__user_service('podman-restart.service')
+              .with_ensure(true)
+              .with_enable(true)
+              .with_user('podman')
+          }
+        end
+
+        context 'when passing sysusers' do
+          let(:facts) { super().merge(systemd_version: '251') }
+          let(:params) do
+            {
+              sysusers: {
+                'myuser.conf' => {
+                  'content' => "u myuser - \"My User\" /var/lib/myuser\n",
+                },
+              },
+            }
+          end
+
+          it { is_expected.to contain_systemd__sysuser('myuser.conf').with_content("u myuser - \"My User\" /var/lib/myuser\n") }
+        end
+
+        context 'when passing modules_loads' do
+          let(:params) do
+            {
+              modules_loads: {
+                'mymodule.conf' => {
+                  'content' => "mymodule\n",
+                },
+              },
+            }
+          end
+
+          it { is_expected.to contain_systemd__modules_load('mymodule.conf').with_content("mymodule\n") }
+        end
+
+        context 'when passing timer_wrappers' do
+          let(:params) do
+            {
+              timer_wrappers: {
+                'my-job' => {
+                  'ensure' => 'present',
+                  'command' => '/usr/bin/true',
+                  'on_calendar' => 'daily',
+                },
+              },
+            }
+          end
+
+          it {
+            is_expected.to contain_systemd__timer_wrapper('my-job')
+              .with_ensure('present')
+              .with_command('/usr/bin/true')
+              .with_on_calendar('daily')
+          }
+        end
+
         context 'with managed networkd directory' do
           let :params do
             {

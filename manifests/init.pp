@@ -17,6 +17,18 @@
 # @param unit_files
 #   Hash of `systemd::unit_file` resources
 #
+# @param user_services
+#   Hash of `systemd::user_service` resources
+#
+# @param sysusers
+#   Hash of `systemd::sysuser` resources
+#
+# @param modules_loads
+#   Hash of `systemd::modules_load` resources
+#
+# @param timer_wrappers
+#   Hash of `systemd::timer_wrapper` resources
+#
 # @param manage_resolved
 #   Manage the systemd resolver
 #
@@ -381,6 +393,10 @@ class systemd (
   Stdlib::CreateResources                             $timers = {},
   Stdlib::CreateResources                             $tmpfiles = {},
   Stdlib::CreateResources                             $unit_files = {},
+  Stdlib::CreateResources                             $user_services = {},
+  Stdlib::CreateResources                             $sysusers = {},
+  Stdlib::CreateResources                             $modules_loads = {},
+  Stdlib::CreateResources                             $timer_wrappers = {},
   Boolean                                             $manage_resolved = false,
   Optional[Enum['systemd-resolved']]                  $resolved_package = undef,
   Array[String[1]]                                    $resolved_libraries = [],
@@ -517,6 +533,26 @@ class systemd (
   $unit_files.each |$unit_file, $unit_file_data| {
     systemd::unit_file { $unit_file:
       * => $unit_file_data,
+    }
+  }
+  $user_services.each |$user_service, $user_service_data| {
+    systemd::user_service { $user_service:
+      * => $user_service_data,
+    }
+  }
+  $sysusers.each |$sysuser, $sysuser_data| {
+    systemd::sysuser { $sysuser:
+      * => $sysuser_data,
+    }
+  }
+  $modules_loads.each |$modules_load, $modules_load_data| {
+    systemd::modules_load { $modules_load:
+      * => $modules_load_data,
+    }
+  }
+  $timer_wrappers.each |$timer_wrapper, $timer_wrapper_data| {
+    systemd::timer_wrapper { $timer_wrapper:
+      * => $timer_wrapper_data,
     }
   }
 
